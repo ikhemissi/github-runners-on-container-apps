@@ -37,6 +37,7 @@
 | Egress | An allowlist proxy and a network security group limit the runners to listed domains; the course's CI needed two domains beyond the obvious ones. | [06](docs/experiments/06-egress-and-private-networking.md), [D20](docs/DECISIONS.md) |
 | Copilot cloud agent | Runs on these runners, with its integrated firewall off and sessions started with Environment → Actions. | [07](docs/experiments/07-copilot-cloud-agent.md), [D23](docs/DECISIONS.md) |
 | Missed queue | Once, the scaler's status-filtered GitHub query left a queued run out for 80 minutes; a queue watchdog function now starts runners for any job queued over 5 minutes. | [09](docs/experiments/09-queue-watchdog.md), [D26](docs/DECISIONS.md) |
+| Key Vault network access | Where a policy turns the vault's public access off, an enforced network security perimeter keeps it reachable by the subscription's managed identities and the deployer's address only; runners, scaler and watchdog kept working. | [10](docs/experiments/10-key-vault-network-perimeter.md), [D27](docs/DECISIONS.md) |
 | Containers | No Docker or Podman inside a Consumption execution: container actions, `services:` and dev-container builds stay on GitHub-hosted runners. | [03](docs/experiments/03-job-started-by-hand.md), [D13](docs/DECISIONS.md) |
 
 ## How it works
@@ -63,7 +64,7 @@ sequenceDiagram
 - **Single use:** `replica_retry_limit = 0`, one job per execution, and a watchdog that removes a runner that gets no job.
 - **Workflow steps and Azure:** GitHub OIDC with a federated credential on a separate `deployer` identity, for one GitHub environment that accepts `main` only.
 - **Egress (optional, `EGRESS_PROXY`):** Squid in an internal Container Apps environment allows only [allowlist.txt](egress-proxy/allowlist.txt); the runners' subnet is denied the internet but for what the platform and the scaler need.
-- **Infrastructure:** one Terraform root ([infra/](infra)), deployed with azd; private networking for Key Vault behind `PRIVATE_NETWORKING` (off).
+- **Infrastructure:** one Terraform root ([infra/](infra)), deployed with azd; Key Vault in a network security perimeter behind `NETWORK_PERIMETER`, or behind a private endpoint with `PRIVATE_NETWORKING` (both off by default).
 
 ## Cost
 
