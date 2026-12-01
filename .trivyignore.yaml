@@ -1,4 +1,6 @@
-# Trivy findings accepted on purpose, each with its reason (make test-infra and CI read this file).
+# Trivy findings accepted on purpose, each with its reason (make test-infra and CI read this file). Module files are
+# listed twice: Trivy reports them from infra/ in the source, and as modules/... when it also scans the plan azd leaves
+# in .azure/<environment>/infra/.
 misconfigurations:
   - id: AZU-0013
     paths:
@@ -22,6 +24,7 @@ misconfigurations:
   - id: AZU-0012
     paths:
       - "infra/modules/storage-account/main.tf"
+      - "modules/storage-account/main.tf"
     statement: >-
       The queue watchdog's host storage (deployment package and Functions host state, no data): its Flex Consumption
       app has no virtual network integration, so it reaches the account's public endpoint. Shared keys are disabled:
@@ -29,11 +32,13 @@ misconfigurations:
   - id: AZU-0057
     paths:
       - "infra/modules/storage-account/main.tf"
+      - "modules/storage-account/main.tf"
     statement: >-
       Classic storage logging is not used: the account holds only the watchdog's package and host state.
   - id: AZU-0061
     paths:
       - "infra/modules/storage-account/main.tf"
+      - "modules/storage-account/main.tf"
     statement: >-
       Service-level encryption (Microsoft-managed keys) is enough for a deployment package and host state; the module
       is shared and stays as it is.
