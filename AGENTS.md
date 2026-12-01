@@ -52,5 +52,6 @@ Everything here must be maintainable by human developers, whoever (or whatever) 
 If `.fast-start/pitfalls.md` exists (local only, git-ignored: never commit, copy or quote it), read it before changing
 infrastructure or services: it lists pitfalls known for this kind of project.
 
-- None recorded yet.
+- Runners fail to read Key Vault (403) after a quiet night: a tenant policy turned the vault's public access off once its opt-out tag was removed; set `NETWORK_PERIMETER=true` (D27, experiment 10).
+- `azd provision --preview` fails with 403 on the Terraform state: the preview runs no hooks; run `azd hooks run preprovision` first.
 Add a pitfall here every time something bites you, in one line: the symptom, then what to do.

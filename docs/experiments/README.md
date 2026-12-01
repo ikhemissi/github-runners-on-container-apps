@@ -14,3 +14,4 @@ Numbered in the order they run; never renumbered. Copy [TEMPLATE.md](TEMPLATE.md
 | 07 | [The Copilot cloud agent on the runners](07-copilot-cloud-agent.md) | Q9 | done: sessions started with Actions run on `aca-agent` behind the proxy; Cloud sessions use GitHub's sandbox |
 | 08 | [A three-hour job](08-long-job.md) | Q1, Q6 | done: 180 minutes on one runner, 36 heartbeats, execution ended 4 s after the job, nothing left |
 | 09 | [A queued run the scaler missed, and the queue watchdog](09-queue-watchdog.md) | Q3 | done: 80-minute miss explained; watchdog deployed, 14 unit tests, live run every 5 minutes |
+| 10 | [Key Vault in a network security perimeter](10-key-vault-network-perimeter.md) | Q1 | done: with public access `Disabled`, the deployer, the scale rule, the runner and the watchdog all reach the vault through an enforced perimeter |

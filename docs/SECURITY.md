@@ -43,6 +43,7 @@ No personal access token, client secret, registry admin user or storage key exis
 - The job sends HTTP and HTTPS through Squid ([egress-proxy/](../egress-proxy/)), which allows only [allowlist.txt](../egress-proxy/allowlist.txt), ports 80 and 443, host names (an IP address matches nothing). It runs as a non-root user, keeps no cache, doesn't decrypt TLS, and logs each request's host. Only the virtual network reaches it.
 - `sudo` keeps the proxy settings, so packages installed as root also go through the proxy.
 - Private networking (`PRIVATE_NETWORKING`, [D21](DECISIONS.md)) gives Key Vault a private endpoint; its public access stays on until every client works from the network.
+- A network security perimeter (`NETWORK_PERIMETER`, [D27](DECISIONS.md)), enforced, admits only this subscription's managed identities and the deployer's current public address, whatever the vault's public access setting. Any identity of the subscription passes the network check; RBAC on each secret still decides what it reads.
 - The public CI checks the Terraform offline, with Trivy's accepted findings listed with their reasons in [.trivyignore.yaml](../.trivyignore.yaml) ([D22](DECISIONS.md)).
 
 ## Copilot cloud agent (Phase 6)

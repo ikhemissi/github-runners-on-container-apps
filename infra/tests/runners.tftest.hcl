@@ -52,6 +52,7 @@ variables {
   enable_egress_proxy                   = false
   egress_proxy_image_tag                = ""
   enable_private_networking             = false
+  enable_network_perimeter              = false
 }
 
 run "every_flag_off" {
@@ -60,6 +61,11 @@ run "every_flag_off" {
   assert {
     condition     = length(module.network) == 0 && length(azurerm_network_security_group.runners) == 0
     error_message = "No virtual network and no network security group when every flag is off."
+  }
+
+  assert {
+    condition     = length(azurerm_network_security_perimeter.main) == 0
+    error_message = "No network perimeter when it is off."
   }
 
   assert {
@@ -145,6 +151,42 @@ run "private_networking" {
   assert {
     condition     = length(azurerm_network_security_group.runners) == 0
     error_message = "Private networking alone leaves the runners' internet access open."
+  }
+}
+
+run "network_perimeter" {
+  command = plan
+
+  variables {
+    enable_network_perimeter = true
+  }
+
+  override_data {
+    target = data.http.deployer_ip_address[0]
+    values = {
+      status_code   = 200
+      response_body = "198.51.100.7\n"
+    }
+  }
+
+  assert {
+    condition     = azurerm_network_security_perimeter_association.key_vault[0].access_mode == "Enforced"
+    error_message = "Key Vault is in the perimeter, enforced: its rules apply whatever the vault's public access setting."
+  }
+
+  assert {
+    condition     = azurerm_network_security_perimeter_access_rule.from_subscription[0].subscription_ids == tolist(["/subscriptions/00000000-0000-0000-0000-000000000000"])
+    error_message = "The subscription's managed identities reach the vault."
+  }
+
+  assert {
+    condition     = azurerm_network_security_perimeter_access_rule.from_deployer[0].address_prefixes == tolist(["198.51.100.7/32"])
+    error_message = "The deployer reaches the vault from its current address only."
+  }
+
+  assert {
+    condition     = length(module.network) == 0
+    error_message = "The perimeter needs no virtual network."
   }
 }
 

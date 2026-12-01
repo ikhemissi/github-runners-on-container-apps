@@ -82,7 +82,7 @@ Then run the smoke test: its egress step checks that an allowlisted domain answe
 
 **Private networking:** `azd env set PRIVATE_NETWORKING true`, preview, provision: Key Vault gets a private endpoint (D21).
 
-**Tenant policies:** if your tenant's policies change resources that lack some tags, set them in `RESOURCE_TAGS` before the first provision. Every provision re-applies them, and public network access, to the Terraform state account.
+**Tenant policies:** if your tenant's policies change resources that lack some tags, set them in `RESOURCE_TAGS` before the first provision. Every provision re-applies them, and public network access, to the Terraform state account. If a policy can still turn off the vault's public access, `azd env set NETWORK_PERIMETER true`, preview, provision: Key Vault joins an enforced network security perimeter that admits this subscription's managed identities and your current public address (D27). From another network, provision again to update that address before you touch the vault's secrets.
 
 ## 7. The Copilot cloud agent (optional)
 
