@@ -38,6 +38,7 @@
 | Copilot cloud agent | Runs on these runners, with its integrated firewall off and sessions started with Environment → Actions. | [07](docs/experiments/07-copilot-cloud-agent.md), [D23](docs/DECISIONS.md) |
 | Missed queue | Once, the scaler's status-filtered GitHub query left a queued run out for 80 minutes; a queue watchdog function now starts runners for any job queued over 5 minutes. | [09](docs/experiments/09-queue-watchdog.md), [D26](docs/DECISIONS.md) |
 | Key Vault network access | Where a policy turns the vault's public access off, an enforced network security perimeter keeps it reachable by the subscription's managed identities and the deployer's address only; runners, scaler and watchdog kept working. | [10](docs/experiments/10-key-vault-network-perimeter.md), [D27](docs/DECISIONS.md) |
+| CI caching | A Terraform provider cache within each job cut 10–14 s from jobs running `init` in several modules; nothing is shared between jobs, so single-use isolation holds. | [11](docs/experiments/11-terraform-provider-cache.md), [D28](docs/DECISIONS.md) |
 | Containers | No Docker or Podman inside a Consumption execution: container actions, `services:` and dev-container builds stay on GitHub-hosted runners. | [03](docs/experiments/03-job-started-by-hand.md), [D13](docs/DECISIONS.md) |
 
 ## How it works

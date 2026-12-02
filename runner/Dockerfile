@@ -60,5 +60,11 @@ RUN echo 'Defaults env_keep += "HTTP_PROXY HTTPS_PROXY NO_PROXY http_proxy https
 # Copied with its mode from git (0755): ACR Tasks builds without BuildKit, which COPY --chmod needs.
 COPY entrypoint.sh /usr/local/bin/runner-entrypoint.sh
 
+# Terraform providers downloaded once per job, not once per `terraform init` (one per module in module CI). Terraform
+# doesn't create the directory itself. The cache lives and dies with the single-use runner: nothing is shared between
+# jobs (docs/DECISIONS.md, D28).
+ENV TF_PLUGIN_CACHE_DIR=/home/runner/.terraform.d/plugin-cache
+RUN install -d -o 1001 -g 1001 /home/runner/.terraform.d /home/runner/.terraform.d/plugin-cache
+
 USER 1001
 ENTRYPOINT ["/usr/local/bin/runner-entrypoint.sh"]
