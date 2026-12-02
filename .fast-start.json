@@ -1,8 +1,8 @@
 {
   "composition": "spike",
   "source": {
-    "commit": "3a9a744e47178a424d48ea1f00f3c4cff8042b6f",
-    "describe": "v0.3.0-41-g3a9a744",
+    "commit": "cf53bdcde3006119f97037b8d7f354d5d873edd9",
+    "describe": "v0.3.0-109-gcf53bdc",
     "dirty": false
   },
   "generated_at": "2026-11-14T16:05:07+00:00",

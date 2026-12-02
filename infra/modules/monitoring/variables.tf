@@ -24,3 +24,9 @@ variable "retention_in_days" {
   type        = number
   default     = 30
 }
+
+variable "local_authentication_enabled" {
+  description = "Whether Application Insights accepts telemetry with the connection string's instrumentation key alone, without an Entra token."
+  type        = bool
+  default     = false
+}
