@@ -185,6 +185,11 @@ run "network_perimeter" {
   }
 
   assert {
+    condition     = azurerm_network_security_perimeter_association.queue_watchdog_storage[0].access_mode == "Enforced"
+    error_message = "The watchdog's storage account is in the perimeter too, enforced, with the same rules."
+  }
+
+  assert {
     condition     = length(module.network) == 0
     error_message = "The perimeter needs no virtual network."
   }

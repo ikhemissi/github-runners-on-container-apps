@@ -16,3 +16,4 @@ Numbered in the order they run; never renumbered. Copy [TEMPLATE.md](TEMPLATE.md
 | 09 | [A queued run the scaler missed, and the queue watchdog](09-queue-watchdog.md) | Q3 | done: 80-minute miss explained; watchdog deployed, 14 unit tests, live run every 5 minutes |
 | 10 | [Key Vault in a network security perimeter](10-key-vault-network-perimeter.md) | Q1 | done: with public access `Disabled`, the deployer, the scale rule, the runner and the watchdog all reach the vault through an enforced perimeter |
 | 11 | [A Terraform provider cache within each job](11-terraform-provider-cache.md) | Q8 | done: −10 s (module CI, 4 inits) and −14 s (5 module inits); nothing shared between jobs |
+| 12 | [The queue watchdog's storage account in the perimeter](12-watchdog-storage-in-the-perimeter.md) | Q1 | done: with public access `Disabled`, the host, two timer runs, `azd deploy` and the deployer all worked |

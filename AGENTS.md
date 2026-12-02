@@ -54,4 +54,5 @@ infrastructure or services: it lists pitfalls known for this kind of project.
 
 - Runners fail to read Key Vault (403) after a quiet night: a tenant policy turned the vault's public access off once its opt-out tag was removed; set `NETWORK_PERIMETER=true` (D27, experiment 10).
 - `azd provision --preview` fails with 403 on the Terraform state: the preview runs no hooks; run `azd hooks run preprovision` first.
+- `az keyvault update --public-network-access Enabled` answers `Disabled`: the tenant's policy rewrites the request while the opt-out tag is missing; `azd provision` (tags first) instead, before replacing a perimeter association (experiment 12).
 Add a pitfall here every time something bites you, in one line: the symptom, then what to do.
