@@ -56,3 +56,5 @@ Registers a real JIT runner on the target repository, without Azure. The reposit
 Container actions and `services:` don't work on these runners: the image has no Docker daemon, and Container Apps can't run one (experiment 03); keep such jobs on GitHub-hosted runners, started only when needed.
 
 The image is much smaller than GitHub's hosted images: a job that relies on a tool they include (Go, Java, .NET, …) installs it with its setup action (`actions/setup-go`, …). uv, Python 3.12, Node, the Azure CLI and the GitHub CLI are in the image; `setup-node` and `setup-uv` still work and install the versions a workflow pins.
+
+Terraform providers are cached for the length of a job (`TF_PLUGIN_CACHE_DIR`, D28): a second `terraform init` in the same job reuses them. Terraform uses the cache only for providers matching a lock file; a repository that commits no lock file sets `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE=true` on its `init` steps. Nothing is kept between jobs.

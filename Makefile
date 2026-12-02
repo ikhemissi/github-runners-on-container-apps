@@ -17,9 +17,10 @@ lint:  ## shellcheck and hadolint
 build:  ## the runner image, for linux/amd64
 	$(CONTAINER) build --platform linux/amd64 -t $(IMAGE) runner
 
-test: build  ## the added tools start, sudo keeps the proxy settings, and the entrypoint's offline tests pass, in the image
+test: build  ## the added tools start, sudo keeps the proxy settings, the Terraform plugin cache is writable, and the entrypoint's offline tests pass, in the image
 	$(CONTAINER) run --rm --entrypoint bash $(IMAGE) -c 'az version --output none && gh --version && node --version && npm --version && uv --version && uv python find 3.12'
 	$(CONTAINER) run --rm --entrypoint bash -e HTTPS_PROXY=http://proxy.test:3128 $(IMAGE) -c 'test "$$(sudo -n printenv HTTPS_PROXY)" = http://proxy.test:3128'
+	$(CONTAINER) run --rm --entrypoint bash $(IMAGE) -c 'test -d "$$TF_PLUGIN_CACHE_DIR" && test -w "$$TF_PLUGIN_CACHE_DIR"'
 	$(CONTAINER) run --rm --entrypoint bash -v "$(CURDIR)/runner:/tests:ro,Z" $(IMAGE) /tests/tests/test-entrypoint.sh
 
 run-local: build  ## register one JIT runner from this machine (local test mode, runner/README.md); needs runner/.env
