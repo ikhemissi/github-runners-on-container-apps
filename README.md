@@ -64,6 +64,7 @@ sequenceDiagram
 - **Single use:** `replica_retry_limit = 0`, one job per execution, and a watchdog that removes a runner that gets no job.
 - **Workflow steps and Azure:** GitHub OIDC with a federated credential on a separate `deployer` identity, for one GitHub environment that accepts `main` only.
 - **Egress (optional, `EGRESS_PROXY`):** Squid in an internal Container Apps environment allows only [allowlist.txt](egress-proxy/allowlist.txt); the runners' subnet is denied the internet but for what the platform and the scaler need.
+- **Network (with `EGRESS_PROXY`):** one virtual network with two subnets. The runners' Container Apps environment sits in the first, behind a network security group that denies the internet except the platform's service tags (registries, Entra ID, Azure Monitor, Key Vault and Storage in the region) and GitHub's API addresses. The proxy's internal environment sits in the second, reachable from the virtual network only. Key Vault, the registry and the queue watchdog stay outside the network; Key Vault is protected by its network security perimeter instead ([D20](docs/DECISIONS.md), [D27](docs/DECISIONS.md)). Not shown in the diagram, for readability.
 - **Infrastructure:** one Terraform root ([infra/](infra)), deployed with azd; Key Vault in a network security perimeter behind `NETWORK_PERIMETER`, or behind a private endpoint with `PRIVATE_NETWORKING` (both off by default).
 
 ## Cost
