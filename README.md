@@ -18,9 +18,9 @@
 
 **Question:** Can ephemeral, single-use GitHub Actions runners on Azure Container Apps jobs run a private repository's workflows (up to about 3 hours) securely, without PATs or stored secrets, at zero idle cost?
 
-**Answer:** yes, for workflows that need no container engine. A private course repository's CI and its Copilot cloud agent run on these runners: about a minute from a queued job to a running one, no secret outside Key Vault, and no compute while idle; the registry and the logs cost a few dollars a month. Details: [findings](docs/FINDINGS.md).
+**Answer:** yes, for workflows that need no container engine. A private course repository's CI and its Copilot cloud agent run on these runners: about a minute from a queued job to a running one, no secret outside Key Vault, and no compute while idle; the registry and the logs cost a few dollars a month. Where a tenant policy turns off public access, a network security perimeter keeps Key Vault and the watchdog's storage working. Details: [findings](docs/FINDINGS.md).
 
-**Time box:** 6 phases, stop and report after each · **Status:** done (November 2026)
+**Time box:** 6 phases, stop and report after each · **Status:** done (November–December 2026)
 
 ## Key findings
 

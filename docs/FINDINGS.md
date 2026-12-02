@@ -1,6 +1,6 @@
 # Findings — Ephemeral GitHub Actions runners on Azure Container Apps
 
-**Date:** 14–16 November 2026 · **Versions tested:** actions-runner 2.338.2 (official image), Azure Container Apps jobs (Consumption profile, event trigger, KEDA `github-runner` scale rule), francecentral; Terraform 1.15.8, azurerm 4.81, azd; Azure CLI 2.92.0, GitHub CLI 2.104.0, Node 26.13.1, uv 0.13.8; Squid 6.14; Copilot cloud agent (November 2026)
+**Date:** 14 November – 2 December 2026 · **Versions tested:** actions-runner 2.338.2 (official image), Azure Container Apps jobs (Consumption profile, event trigger, KEDA `github-runner` scale rule), Azure Functions Flex Consumption, Network Security Perimeter (generally available), francecentral; Terraform 1.15.8, azurerm 4.81, azd 1.40.0; Azure CLI 2.88–2.92, GitHub CLI 2.104.0, Node 26.13.1, uv 0.13.8; Squid 6.14; Copilot cloud agent (November 2026)
 
 ## Summary
 
